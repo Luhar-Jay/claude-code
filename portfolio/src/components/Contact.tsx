@@ -4,7 +4,7 @@ import { GithubIcon } from './GithubIcon'
 import { LinkedinIcon } from './LinkedinIcon'
 import { Section } from './Section'
 
-const btn = 'inline-flex items-center gap-2 rounded-lg px-5 py-3 font-semibold transition'
+const btn = 'inline-flex items-center gap-2 rounded-lg px-5 py-3 font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950'
 const primary = `${btn} bg-brand-600 text-white hover:bg-brand-700`
 const secondary = `${btn} border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800`
 
@@ -36,6 +36,7 @@ export function Contact() {
             className={main === 'github' ? primary : secondary}
           >
             <GithubIcon /> @{config.username}
+            <span className="sr-only"> (opens in new tab)</span>
           </a>
           {config.linkedin && (
             <a
@@ -45,6 +46,7 @@ export function Contact() {
               className={main === 'linkedin' ? primary : secondary}
             >
               <LinkedinIcon /> LinkedIn
+              <span className="sr-only"> (opens in new tab)</span>
             </a>
           )}
         </div>
