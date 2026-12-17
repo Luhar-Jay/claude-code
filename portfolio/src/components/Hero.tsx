@@ -5,7 +5,7 @@ import { GithubIcon } from './GithubIcon'
 import { LinkedinIcon } from './LinkedinIcon'
 
 const secondaryBtn =
-  'inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800'
+  'inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950'
 
 export function Hero({ profile }: { profile: GithubProfile | null }) {
   const location = config.location || profile?.location
@@ -34,7 +34,7 @@ export function Hero({ profile }: { profile: GithubProfile | null }) {
           <div className="reveal mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700"
+              className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
             >
               View projects <ArrowDown className="size-4" aria-hidden="true" />
             </a>
@@ -45,6 +45,7 @@ export function Hero({ profile }: { profile: GithubProfile | null }) {
               className={secondaryBtn}
             >
               <GithubIcon /> GitHub
+              <span className="sr-only"> (opens in new tab)</span>
             </a>
             {config.linkedin && (
               <a
@@ -54,6 +55,7 @@ export function Hero({ profile }: { profile: GithubProfile | null }) {
                 className={secondaryBtn}
               >
                 <LinkedinIcon /> LinkedIn
+                <span className="sr-only"> (opens in new tab)</span>
               </a>
             )}
           </div>

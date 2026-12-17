@@ -50,20 +50,20 @@ export function ProjectCard({ project: p, highlight = false }: { project: Projec
               href={p.homepage}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium text-brand-600 hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-brand-600/10"
+              className="inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium text-brand-600 hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-brand-600/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
             >
               <ExternalLink className="size-4" aria-hidden="true" /> Live
-              <span className="sr-only"> demo of {p.name}</span>
+              <span className="sr-only"> demo of {p.name} (opens in new tab)</span>
             </a>
           )}
           <a
             href={p.html_url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
           >
             <GithubIcon className="size-4" /> Code
-            <span className="sr-only"> for {p.name}</span>
+            <span className="sr-only"> for {p.name} (opens in new tab)</span>
           </a>
         </span>
       </div>
