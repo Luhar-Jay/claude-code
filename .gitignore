@@ -1,0 +1,21 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Claude Code local (machine-specific) settings
+.claude/settings.local.json
+
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
