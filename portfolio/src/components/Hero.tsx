@@ -7,8 +7,14 @@ import { LinkedinIcon } from './LinkedinIcon'
 const secondaryBtn =
   'inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800'
 
-export function Hero({ profile }: { profile: GithubProfile | null }) {
+export function Hero({ profile, loading }: { profile: GithubProfile | null; loading: boolean }) {
   const location = config.location || profile?.location
+  const initials = config.name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       <div
@@ -69,8 +75,16 @@ export function Hero({ profile }: { profile: GithubProfile | null }) {
               height={224}
               className="relative size-44 rounded-full border-4 border-white object-cover sm:size-56 dark:border-slate-900"
             />
-          ) : (
+          ) : loading ? (
             <div className="relative size-44 animate-pulse rounded-full bg-slate-200 sm:size-56 dark:bg-slate-800" />
+          ) : (
+            <div
+              role="img"
+              aria-label={`Portrait of ${config.name}`}
+              className="relative flex size-44 items-center justify-center rounded-full border-4 border-white bg-gradient-to-tr from-brand-600 to-sky-500 text-5xl font-extrabold text-white sm:size-56 sm:text-6xl dark:border-slate-900"
+            >
+              {initials}
+            </div>
           )}
         </div>
       </div>
