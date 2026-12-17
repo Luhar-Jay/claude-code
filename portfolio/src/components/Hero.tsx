@@ -15,6 +15,8 @@ export function Hero({ profile, loading }: { profile: GithubProfile | null; load
     .join('')
     .slice(0, 2)
     .toUpperCase()
+  // `||` (not `??`) so an empty name from GitHub also falls back to config.
+  const name = profile?.name || config.name
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       <div
@@ -28,7 +30,7 @@ export function Hero({ profile, loading }: { profile: GithubProfile | null; load
             Open to opportunities
           </p>
           <h1 className="reveal mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-6xl dark:text-white">
-            Hi, I'm <span className="bg-gradient-to-r from-brand-600 to-sky-500 bg-clip-text text-transparent">{profile?.name ?? config.name}</span>
+            Hi, I'm <span className="bg-gradient-to-r from-brand-600 to-sky-500 bg-clip-text text-transparent">{name}</span>
           </h1>
           <p className="reveal mt-3 text-xl font-semibold text-slate-700 sm:text-2xl dark:text-slate-300">{config.role}</p>
           <p className="reveal mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">{config.tagline}</p>
@@ -70,7 +72,7 @@ export function Hero({ profile, loading }: { profile: GithubProfile | null; load
           {profile ? (
             <img
               src={profile.avatar_url}
-              alt={`Portrait of ${profile.name ?? config.name}`}
+              alt={`Portrait of ${name}`}
               width={224}
               height={224}
               className="relative size-44 rounded-full border-4 border-white object-cover sm:size-56 dark:border-slate-900"
