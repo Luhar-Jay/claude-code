@@ -26,7 +26,7 @@ export default function App() {
       </a>
       <Navbar />
       <main id="main">
-        <Hero profile={data?.profile ?? null} />
+        <Hero profile={data?.profile ?? null} loading={loading} />
         <About profile={data?.profile ?? null} projects={projects} />
         <Skills projects={projects} />
         <Projects projects={projects} loading={loading} />

@@ -7,8 +7,16 @@ import { LinkedinIcon } from './LinkedinIcon'
 const secondaryBtn =
   'inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950'
 
-export function Hero({ profile }: { profile: GithubProfile | null }) {
+export function Hero({ profile, loading }: { profile: GithubProfile | null; loading: boolean }) {
   const location = config.location || profile?.location
+  const initials = config.name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
+  // `||` (not `??`) so an empty name from GitHub also falls back to config.
+  const name = profile?.name || config.name
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       <div
@@ -22,7 +30,7 @@ export function Hero({ profile }: { profile: GithubProfile | null }) {
             Open to opportunities
           </p>
           <h1 className="reveal mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-6xl dark:text-white">
-            Hi, I'm <span className="bg-gradient-to-r from-brand-600 to-sky-500 bg-clip-text text-transparent">{profile?.name ?? config.name}</span>
+            Hi, I'm <span className="bg-gradient-to-r from-brand-600 to-sky-500 bg-clip-text text-transparent">{name}</span>
           </h1>
           <p className="reveal mt-3 text-xl font-semibold text-slate-700 sm:text-2xl dark:text-slate-300">{config.role}</p>
           <p className="reveal mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">{config.tagline}</p>
@@ -66,13 +74,21 @@ export function Hero({ profile }: { profile: GithubProfile | null }) {
           {profile ? (
             <img
               src={profile.avatar_url}
-              alt={`Portrait of ${profile.name ?? config.name}`}
+              alt={`Portrait of ${name}`}
               width={224}
               height={224}
               className="relative size-44 rounded-full border-4 border-white object-cover sm:size-56 dark:border-slate-900"
             />
-          ) : (
+          ) : loading ? (
             <div className="relative size-44 animate-pulse rounded-full bg-slate-200 sm:size-56 dark:bg-slate-800" />
+          ) : (
+            <div
+              role="img"
+              aria-label={`Portrait of ${config.name}`}
+              className="relative flex size-44 items-center justify-center rounded-full border-4 border-white bg-gradient-to-tr from-brand-600 to-sky-500 text-5xl font-extrabold text-white sm:size-56 sm:text-6xl dark:border-slate-900"
+            >
+              {initials}
+            </div>
           )}
         </div>
       </div>
